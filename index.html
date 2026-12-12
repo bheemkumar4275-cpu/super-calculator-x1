@@ -127,9 +127,11 @@ function startVoice() {
   rec.lang = "hi-IN";
   rec.onresult = function (e) {
     let t = e.results[0][0].transcript.toLowerCase();
+      const nums = {"शून्य":0,"एक":1,"दो":2,"तीन":3,"चार":4,"पाँच":5,"पांच":5,"छह":6,"छः":6,"सात":7,"आठ":8,"नौ":9,"दस":10};
+for (const w in nums) { t = t.split(w).join(" " + nums[w] + " "); }
     t = t.replace(/गुणा|गुना|multiply|into|times/g, "*")
          .replace(/भाग|divided by|by/g, "/")
-         .replace(/जमा|प्लस|plus/g, "+")
+         .replace(/जमा|जोड़|जोड़ना|प्लस|plus/g, "+")
          .replace(/घटा|माइनस|minus/g, "-")
          .replace(/[^0-9+\-*/.%() ]/g, "")
          .trim();
