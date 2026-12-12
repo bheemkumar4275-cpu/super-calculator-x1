@@ -108,11 +108,37 @@ button {
 <button onclick="add('0')">0</button>
 <button onclick="add('.')">.</button>
 <button class="equal" onclick="calculate()">=</button>
-
+<button onclick="startVoice()">🎤</button>
 </div>
 </div>
 
 <script>
+    function speak(text) {
+  const msg = new SpeechSynthesisUtterance(text);
+  msg.lang = "hi-IN";
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(msg);
+}
+
+function startVoice() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { alert("इस ब्राउज़र में voice input नहीं चलता। Chrome इस्तेमाल करें।"); return; }
+  const rec = new SR();
+  rec.lang = "hi-IN";
+  rec.onresult = function (e) {
+    let t = e.results[0][0].transcript.toLowerCase();
+    t = t.replace(/गुणा|गुना|multiply|into|times/g, "*")
+         .replace(/भाग|divided by|by/g, "/")
+         .replace(/जमा|प्लस|plus/g, "+")
+         .replace(/घटा|माइनस|minus/g, "-")
+         .replace(/[^0-9+\-*/.%() ]/g, "")
+         .trim();
+    expression = t;
+    document.getElementById("display").value = t;
+    calculate();
+  };
+  rec.start();
+}
 let expression = "";
 
 function add(value) {
@@ -146,11 +172,10 @@ function calculate() {
 
         expression = String(Number(result.toFixed(10)));
         document.getElementById("display").value = expression;
-        speak("उत्तर है " + expression);
+        
     } catch {
         expression = "";
         document.getElementById("display").value = "Error";
-        speak("गलत सवाल");
     }
 }
 </script>
