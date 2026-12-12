@@ -146,10 +146,11 @@ function calculate() {
 
         expression = String(Number(result.toFixed(10)));
         document.getElementById("display").value = expression;
-
+        speak("उत्तर है " + expression);
     } catch {
         expression = "";
         document.getElementById("display").value = "Error";
+        speak("गलत सवाल");
     }
 }
 </script>
