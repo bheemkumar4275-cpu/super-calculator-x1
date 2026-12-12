@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Saathi AI Calculator</title>
+
+<style>
+body {
+    background: #101827;
+    color: white;
+    font-family: Arial;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.calculator {
+    background: #243247;
+    padding: 22px;
+    border-radius: 20px;
+    width: 310px;
+    max-width: 85vw;
+}
+
+h2 {
+    text-align: center;
+    color: #40d9ff;
+}
+
+#display {
+    width: 100%;
+    box-sizing: border-box;
+    height: 65px;
+    font-size: 28px;
+    text-align: right;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    margin-bottom: 15px;
+    background: #eaf3ff;
+    color: #111;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+button {
+    height: 58px;
+    border: none;
+    border-radius: 12px;
+    font-size: 20px;
+    cursor: pointer;
+    background: #405572;
+    color: white;
+}
+
+.operator {
+    background: #078fca;
+}
+
+.clear {
+    background: #e04d5b;
+}
+
+.equal {
+    background: #16a36b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+<h2>🤖 Super Saathi AI</h2>
+<h3 style="text-align:center">Calculator</h3>
+
+<input id="display" readonly value="0">
+
+<div class="buttons">
+
+<button class="clear" onclick="clearDisplay()">C</button>
+<button onclick="backspace()">⌫</button>
+<button class="operator" onclick="add('%')">%</button>
+<button class="operator" onclick="add('/')">÷</button>
+
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button class="operator" onclick="add('*')">×</button>
+
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button class="operator" onclick="add('-')">−</button>
+
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button class="operator" onclick="add('+')">+</button>
+
+<button onclick="add('0')">0</button>
+<button onclick="add('.')">.</button>
+<button class="equal" onclick="calculate()">=</button>
+
+</div>
+</div>
+
+<script>
+let expression = "";
+
+function add(value) {
+    expression += value;
+    document.getElementById("display").value = expression;
+}
+
+function clearDisplay() {
+    expression = "";
+    document.getElementById("display").value = "0";
+}
+
+function backspace() {
+    expression = expression.slice(0, -1);
+    document.getElementById("display").value = expression || "0";
+}
+
+function calculate() {
+    try {
+        if (!/^[0-9+\-*/%.() ]+$/.test(expression)) {
+            throw new Error("Invalid");
+        }
+
+        let result = Function(
+            '"use strict"; return (' + expression + ')'
+        )();
+
+        if (!Number.isFinite(result)) {
+            throw new Error("Invalid");
+        }
+
+        expression = String(Number(result.toFixed(10)));
+        document.getElementById("display").value = expression;
+
+    } catch {
+        expression = "";
+        document.getElementById("display").value = "Error";
+    }
+}
+</script>
+
+</body>
+</html>
